@@ -1,0 +1,38 @@
+services:
+  vesper:
+    build:
+      context: .
+      target: app
+    image: vesper:latest
+    restart: unless-stopped
+    # Shares Ubuntu's network, so 127.0.0.1:11434 reaches Ollama. Vesper publishes no ports.
+    network_mode: host
+    env_file: .env
+    environment:
+      DATABASE_PATH: /app/data/vesper.db
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Private search engine for /web. Only this machine can reach it.
+  searxng:
+    image: searxng/searxng:2026.12.29-66aa12c6f
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8888:8080"
+    environment:
+      # Signs image links, which are turned off. It protects nothing here, but may not be empty.
+      SEARXNG_SECRET: local-only-no-accounts
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging

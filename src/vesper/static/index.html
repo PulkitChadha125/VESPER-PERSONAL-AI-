@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vesper</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body data-view="chat">
+<svg hidden>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 17h7"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
+
+<form id="login" hidden>
+  <h1 class="brand"><svg class="star"><use href="#i-star"/></svg>Vesper</h1>
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button class="primary">Sign in</button>
+  <p id="login-error" class="error" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <aside id="side">
+    <div class="brand"><svg class="star"><use href="#i-star"/></svg>Vesper</div>
+    <nav aria-label="Main">
+      <a href="#chat" data-to="chat"><svg><use href="#i-chat"/></svg>Chat</a>
+      <a href="#today" data-to="today"><svg><use href="#i-clock"/></svg>Today</a>
+      <a href="#reminders" data-to="reminders"><svg><use href="#i-clock"/></svg>Reminders</a>
+      <a href="#tasks" data-to="tasks"><svg><use href="#i-tasks"/></svg>Tasks</a>
+      <a href="#settings" data-to="settings"><svg><use href="#i-gear"/></svg>Settings</a>
+    </nav>
+    <p id="ollama" class="muted small"></p>
+  </aside>
+
+  <main>
+    <section id="chat">
+      <header>
+        <h1 id="greeting">Hello</h1>
+        <h1 class="brand phone-brand"><svg class="star"><use href="#i-star"/></svg>Vesper</h1>
+        <div id="models"></div>
+      </header>
+      <div id="log" role="log" aria-label="Conversation" tabindex="0"></div>
+      <form id="composer">
+        <label for="message" class="sr">Message</label>
+        <textarea id="message" rows="1" maxlength="8000" placeholder="Message Vesper"></textarea>
+        <button id="search" type="button" aria-pressed="false" aria-label="Search the web" title="Search the web"><svg><use href="#i-web"/></svg></button>
+        <button class="primary" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+      </form>
+    </section>
+
+    <h1 class="today-title">Today</h1>
+
+    <section id="reminders">
+      <h2>Reminders</h2>
+      <form id="remind">
+        <div><label for="when">When</label><input id="when" placeholder="30m or 18:30" maxlength="40" autocomplete="off" required></div>
+        <div class="grow"><label for="what">What</label><input id="what" placeholder="Call client" maxlength="500" autocomplete="off" required></div>
+        <button class="primary">Add</button>
+      </form>
+      <ul class="reminder-list" data-actions></ul>
+    </section>
+
+    <section id="tasks">
+      <h2>Scheduled tasks</h2>
+      <ul class="task-list" data-actions></ul>
+      <p class="muted small">Task results arrive in Telegram.</p>
+    </section>
+
+    <section id="laptop"><h2>Laptop</h2><div class="meters"></div></section>
+
+    <section id="settings">
+      <h2>Settings</h2>
+      <div class="field"><label for="theme">Theme</label>
+        <select id="theme"><option value="">Match this device</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+      <h3>Models</h3>
+      <ul id="model-list"></ul>
+      <p class="muted small">To add a model, install it with Ollama, add it to config.yaml and restart Vesper.</p>
+      <div class="row"><button id="clear" type="button">Clear chat history</button><button id="logout" type="button">Sign out</button></div>
+    </section>
+  </main>
+
+  <aside id="rail" aria-label="Today">
+    <section><h2>Reminders</h2><ul class="reminder-list"></ul></section>
+    <section><h2>Scheduled tasks</h2><ul class="task-list"></ul></section>
+    <section><h2>Laptop</h2><div class="meters"></div></section>
+  </aside>
+</div>
+<p id="toast" role="status"></p>
+</body>
+</html>

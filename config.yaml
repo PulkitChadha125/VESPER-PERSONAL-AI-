@@ -1,0 +1,50 @@
+timezone: Asia/Kolkata
+
+# Add as many models as you like. Each name becomes a Telegram command (/smart, /fast) and a
+# choice on the web page. First install the model on Ubuntu: ollama pull <name>
+# Then copy a block below, change the values, and restart Vesper.
+models:
+  smart:
+    name: "qwen3.5:4b"
+    description: "4B model, better answers"
+    context: 4096
+    timeout_seconds: 300
+  fast:
+    name: "qwen3.5:2b-q4_K_M"
+    description: "2B model, quicker answers"
+    context: 4096
+    timeout_seconds: 120
+
+chat:
+  default_model: smart
+  reminder_model: fast   # reads "remind me at 6 pm to call the client"
+  history_messages: 10
+
+tasks:
+  news:
+    enabled: true
+    time: "08:00"
+    model: smart
+    max_items: 10
+    feeds: []          # Add RSS links, one per line: - "https://example.com/rss"
+  health:
+    enabled: true
+    every_minutes: 15
+    disk_alert_percent: 85
+    memory_alert_percent: 90
+    repeat_alert_hours: 6
+
+# Web search through the searxng container. With automatic: true, a message that mentions things
+# like weather, news or prices, or contains a link, also goes online. /web always does.
+search:
+  enabled: true
+  url: "http://127.0.0.1:8888"
+  automatic: true
+  max_results: 5
+
+# The web page also needs WEB_PASSWORD in .env. Keep host at 127.0.0.1: see README.md for
+# opening it on your phone.
+web:
+  enabled: true
+  host: "127.0.0.1"
+  port: 8765

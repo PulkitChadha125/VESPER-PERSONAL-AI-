@@ -1,0 +1,7 @@
+# Settings for the private search engine. Everything not listed here keeps its default.
+use_default_settings: true
+search:
+  formats: [html, json]   # Vesper reads the JSON results
+server:
+  limiter: false          # only this machine can reach it
+  image_proxy: false
